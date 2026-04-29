@@ -1,0 +1,122 @@
+@layer theme, base, antd, components, utilities;
+@import "tailwindcss";
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-text-secondary);
+    color: var(--color-bioh-black);
+    background-color: var(--color-bioh-black-10);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+    min-height: 100vh;
+}
+
+@theme{
+    /*--font-text-primary     : "MuseoSans", ui-sans-serif, system-ui, sans-serif;*/
+    /*--font-text-secondary   : "Montserrat", sans-serif;*/
+
+    --font-text-primary     : "Montserrat", sans-serif;
+    --font-text-secondary   : "Open Sans", sans-serif;
+
+    --color-bioh-blue       : #0071B3;
+    --color-bioh-blue-90    : #007EBC;
+    --color-bioh-blue-70    : #2F92C8;
+    --color-bioh-blue-50    : #72A9D5;
+    --color-bioh-blue-30    : #A6C6E4;
+    --color-bioh-blue-10    : #DFEAF5;
+
+    --color-bioh-black      : #231F20;
+    --color-bioh-black-90   : #3E3E3F;
+    --color-bioh-black-70   : #6C6D70;
+    --color-bioh-black-50   : #939598;
+    --color-bioh-black-30   : #BCBDC0;
+    --color-bioh-black-10   : #E6E7E9;
+
+    --color-bioh-orange     : #F26424;
+    --color-bioh-orange-80  : #F58348;
+    --color-bioh-orange-60  : #F89F6E;
+    --color-bioh-orange-30  : #FCCDAE;
+    --color-bioh-orange-10  : #FDEDE0;
+
+    --color-bioh-green      : #05B89B;
+    --color-bioh-green-80   : #5EC3AC;
+    --color-bioh-green-60   : #8AD0BF;
+    --color-bioh-green-30   : #C4E5DC;
+    --color-bioh-green-10   : #EAF6F2;
+}
+
+@font-face {
+    font-family: 'MuseoSans';
+    src: url('/fonts/MuseoSans/MS_100.otf') format('opentype');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'MuseoSans';
+    src: url('/fonts/MuseoSans/MS_100_Italic.otf') format('opentype');
+    font-weight: 100;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'MuseoSans';
+    src: url('/fonts/MuseoSans/MS_300.otf') format('opentype');
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'MuseoSans';
+    src: url('/fonts/MuseoSans/MS_300_Italic.otf') format('opentype');
+    font-weight: 300;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'MuseoSans';
+    src: url('/fonts/MuseoSans/MS_500.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'MuseoSans';
+    src: url('/fonts/MuseoSans/MS_500_Italic.otf') format('opentype');
+    font-weight: 500;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'MuseoSans';
+    src: url('/fonts/MuseoSans/MS_700.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'MuseoSans';
+    src: url('/fonts/MuseoSans/MS_700_Italic.otf') format('opentype');
+    font-weight: 700;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'MuseoSans';
+    src: url('/fonts/MuseoSans/MS_900.otf') format('opentype');
+    font-weight: 900;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'MuseoSans';
+    src: url('/fonts/MuseoSans/MS_900_Italic.otf') format('opentype');
+    font-weight: 900;
+    font-style: italic;
+}

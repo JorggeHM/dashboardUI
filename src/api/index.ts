@@ -1,0 +1,5 @@
+export * from './types'
+export * as authApi from './auth.api'
+export * as quejasApi from './quejas.api'
+export * as sugerenciasApi from './sugerencias.api'
+export * as statsApi from './stats.api'
