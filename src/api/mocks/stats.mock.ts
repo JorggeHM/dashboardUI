@@ -36,6 +36,21 @@ const devolucionesSlices = [
   { name: 'No procede', value: Math.round(mockQuejas.length * 0.22) },
 ]
 
+// Distribución sintética por departamento médico (basada en id de queja
+// para que sea determinista). Cardiología destaca como el departamento con
+// más quejas — útil para el ranking.
+function pickDepartamento(id: number): string {
+  if (id <= 8) return 'Cardiología'
+  if (id <= 14) return 'Pediatría'
+  if (id <= 19) return 'Ginecología'
+  if (id <= 23) return 'Endocrinología'
+  if (id <= 26) return 'Dermatología'
+  if (id <= 28) return 'Geriatría'
+  return 'Oncología'
+}
+
+const departamentosSlices = countBy(mockQuejas, (q) => pickDepartamento(q.id))
+
 const procedeCount = mockQuejas.filter((q) => q.dictamen === 'PROCEDE').length
 const porcentajeProcede = Math.round((procedeCount / mockQuejas.length) * 100)
 
@@ -48,4 +63,5 @@ export const mockDashboardStats: DashboardStats = {
   formaFarmaceutica: formaSlices,
   motivo: motivoSlices,
   devoluciones: devolucionesSlices,
+  departamentos: departamentosSlices,
 }

@@ -6,7 +6,8 @@ import {
 } from '@ant-design/icons'
 import { Skeleton } from 'antd'
 import KpiCard from '@ui/components/KpiCard'
-import ChartCard from '@ui/components/ChartCard'
+import ChartCard, { DEFAULT_PALETTE } from '@ui/components/ChartCard'
+import BarChartCard from '@ui/components/BarChartCard'
 import PageHeader from '@ui/components/PageHeader'
 import { useStats } from '@ui/hooks/useStats'
 import { useAuth } from '@ui/hooks/useAuth'
@@ -91,16 +92,27 @@ export default function DashboardPage() {
                 data={data.formaFarmaceutica}
               />
               <ChartCard
-                title="Motivo de la queja"
-                subtitle="Razón principal reportada"
-                data={data.motivo}
-              />
-              <ChartCard
                 title="Devoluciones"
                 subtitle="Resolución de la devolución asociada"
                 data={data.devoluciones}
                 palette={['#05B89B', '#F26424']}
               />
+              <BarChartCard
+                title="Departamento con más quejas"
+                subtitle="Ranking por origen del reportante"
+                data={data.departamentos}
+                palette={DEFAULT_PALETTE}
+              />
+              <div className="lg:col-span-2">
+                <BarChartCard
+                  title="Motivo de la queja"
+                  subtitle="Razones principales reportadas"
+                  data={data.motivo}
+                  palette={DEFAULT_PALETTE}
+                  maxItems={10}
+                  orientation="vertical"
+                />
+              </div>
             </section>
           </>
         )}

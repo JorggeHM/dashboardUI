@@ -68,6 +68,7 @@ export interface DashboardStats {
   formaFarmaceutica: ChartSlice[]
   motivo: ChartSlice[]
   devoluciones: ChartSlice[]
+  departamentos: ChartSlice[]
 }
 
 export interface LoginPayload {

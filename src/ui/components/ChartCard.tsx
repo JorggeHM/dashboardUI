@@ -8,7 +8,7 @@ interface ChartCardProps {
   palette?: string[]
 }
 
-const DEFAULT_PALETTE = [
+export const DEFAULT_PALETTE = [
   '#0071B3',
   '#05B89B',
   '#F26424',
