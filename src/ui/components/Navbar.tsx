@@ -21,11 +21,11 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-bioh-black-10 bg-white px-3 sm:px-4 md:px-6">
+    <header className="  sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-bioh-black-10 bg-white px-3 sm:px-4 md:px-6">
       {/* Izquierda: toggle sidebar + brand */}
-      <div className="flex shrink-0 items-center gap-2 md:gap-3">
+      <div className="  flex shrink-0 items-center gap-2 md:gap-3">
         {user ? (
-          <Tooltip title={sidebarOpen ? 'Minimizar barra lateral' : 'Expandir barra lateral'}>
+          <Tooltip className='bg-amber-500' title={sidebarOpen ? 'Minimizar barra lateral' : 'Expandir barra lateral'}>
             <button
               type="button"
               onClick={toggleSidebar}
@@ -37,7 +37,7 @@ export default function Navbar() {
           </Tooltip>
         ) : null}
 
-        <div className="flex items-center gap-2 md:gap-3">
+        <div className=" flex items-center gap-2 md:gap-3">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-bioh-blue to-bioh-blue-70 text-white shadow-sm">
             <span className="font-text-primary text-lg font-black">b</span>
           </div>

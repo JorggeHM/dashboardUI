@@ -126,10 +126,13 @@ function DesktopTable({
     {
       title: 'Sugerencia',
       dataIndex: 'sugerencia',
+      width: 360,
       ellipsis: { showTitle: false },
       render: (text: string) => (
         <Tooltip title={text} placement="topLeft">
-          <span className="text-sm text-bioh-black-90">{text}</span>
+          <span className="block truncate text-sm text-bioh-black-90">
+            {text}
+          </span>
         </Tooltip>
       ),
     },

@@ -8,9 +8,10 @@ import {
 import { useViewport } from '@ui/hooks/useViewport'
 
 const items = [
-  { key: '/dashboard', icon: <PieChartOutlined />, label: 'Estadísticas' },
+  { key: '/dashboard', icon: <PieChartOutlined />, label: 'Estadísticasss' },
   { key: '/quejas', icon: <FileTextOutlined />, label: 'Quejas' },
   { key: '/sugerencias', icon: <BulbOutlined />, label: 'Sugerencias' },
+
 ]
 
 function SidebarBody({
@@ -45,17 +46,7 @@ function SidebarBody({
         className="!border-r-0 !bg-transparent"
         style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 500 }}
       />
-      {!collapsed && (
-        <div className="mt-auto px-6 pb-6 text-xs text-bioh-black-50">
-          <div className="rounded-xl bg-bioh-blue-10 p-4 text-bioh-blue">
-            <div className="font-text-primary font-semibold">¿Necesitas ayuda?</div>
-            <div className="mt-1 text-[11px] leading-snug text-bioh-black-70">
-              Contacta al equipo de farmacovigilancia para soporte sobre quejas o
-              sugerencias.
-            </div>
-          </div>
-        </div>
-      )}
+
     </div>
   )
 }

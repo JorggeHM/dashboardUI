@@ -1,20 +1,42 @@
 import { Button, Empty, Input, Skeleton, Table, Tooltip } from 'antd'
 import type { ColumnsType } from 'antd/es/table'
 import { DownloadOutlined, SearchOutlined } from '@ant-design/icons'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useQuejas } from '@ui/hooks/useQuejas'
 import { useViewport } from '@ui/hooks/useViewport'
 import StatusBadge from '@ui/components/StatusBadge'
 import ProcedeBadge from '@ui/components/ProcedeBadge'
 import PageHeader from '@ui/components/PageHeader'
 import QuejaCard from '@ui/components/QuejaCard'
+import QuejaDetailView, {
+  type AnalisisData,
+} from '@ui/components/QuejaDetailView'
 import type { Queja } from '@api/types'
 
 export default function QuejasPage() {
   const [search, setSearch] = useState('')
+  const [selectedQuejaId, setSelectedQuejaId] = useState<number | null>(null)
+  const [savedAnalyses, setSavedAnalyses] = useState<
+    Record<number, AnalisisData>
+  >({})
   const { data, loading } = useQuejas(search)
   const { effectiveDevice } = useViewport()
   const isCardView = effectiveDevice === 'mobile'
+
+  const displayedData = useMemo(
+    () =>
+      data.map((q) => {
+        const saved = savedAnalyses[q.id]
+        return saved
+          ? { ...q, estatus: saved.estatus, dictamen: saved.dictamen }
+          : q
+      }),
+    [data, savedAnalyses],
+  )
+
+  const selectedQueja = selectedQuejaId
+    ? displayedData.find((q) => q.id === selectedQuejaId) ?? null
+    : null
 
   const searchInput = (
     <Input
@@ -28,6 +50,29 @@ export default function QuejasPage() {
     />
   )
 
+  if (selectedQueja) {
+    return (
+      <>
+        <PageHeader
+          title={`Queja #${selectedQueja.id} — ${selectedQueja.nombreMedico}`}
+        />
+        <div className="px-4 py-6 md:px-8 md:py-8">
+          <QuejaDetailView
+            queja={selectedQueja}
+            analisisExistente={savedAnalyses[selectedQueja.id]}
+            onSave={(analisis) =>
+              setSavedAnalyses((prev) => ({
+                ...prev,
+                [selectedQueja.id]: analisis,
+              }))
+            }
+            onBack={() => setSelectedQuejaId(null)}
+          />
+        </div>
+      </>
+    )
+  }
+
   return (
     <>
       <PageHeader
@@ -38,9 +83,13 @@ export default function QuejasPage() {
 
       <div className="px-4 py-6 md:px-8 md:py-8">
         {isCardView ? (
-          <CardList data={data} loading={loading} />
+          <CardList data={displayedData} loading={loading} />
         ) : (
-          <DesktopTable data={data} loading={loading} />
+          <DesktopTable
+            data={displayedData}
+            loading={loading}
+            onRowClick={setSelectedQuejaId}
+          />
         )}
       </div>
     </>
@@ -74,7 +123,15 @@ function CardList({ data, loading }: { data: Queja[]; loading: boolean }) {
   )
 }
 
-function DesktopTable({ data, loading }: { data: Queja[]; loading: boolean }) {
+function DesktopTable({
+  data,
+  loading,
+  onRowClick,
+}: {
+  data: Queja[]
+  loading: boolean
+  onRowClick: (id: number) => void
+}) {
   const columns: ColumnsType<Queja> = [
     {
       title: 'No.',
@@ -136,7 +193,10 @@ function DesktopTable({ data, loading }: { data: Queja[]; loading: boolean }) {
             ghost
             size="small"
             href={record.documentoUrl}
-            onClick={(e) => e.preventDefault()}
+            onClick={(e) => {
+              e.preventDefault()
+              e.stopPropagation()
+            }}
           >
             Descargar
           </Button>
@@ -165,6 +225,10 @@ function DesktopTable({ data, loading }: { data: Queja[]; loading: boolean }) {
         loading={loading}
         pagination={{ pageSize: 8, showSizeChanger: false }}
         scroll={{ x: 'max-content' }}
+        onRow={(record) => ({
+          onClick: () => onRowClick(record.id),
+          style: { cursor: 'pointer' },
+        })}
       />
     </div>
   )
